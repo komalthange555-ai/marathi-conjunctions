@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Marathi Conjunctions – Speaking Activity</title>
+<meta name="claude:search" content="An interactive Marathi speaking activity for teens learning conjunctions such as aani, pan, kinva, kaaran and mhanun. Four steps: flip-and-listen cards, fill the gap quiz, say-it-aloud challenges, and a free-talk mission checklist. Similar to a language-learning drill or flashcard game.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff8f0;--card:#fff;--ink:#2b2118;--mute:#7a6a5a;--acc:#e8590c;--acc2:#fff0e3;--ok:#2f9e44;--bad:#e03131;--line:#f0dcc8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1612;--card:#2a211b;--ink:#f6ebe0;--mute:#b9a695;--acc:#ff922b;--acc2:#3a2a1d;--ok:#69db7c;--bad:#ff8787;--line:#47372b}}
+:root[data-theme="dark"]{--bg:#1c1612;--card:#2a211b;--ink:#f6ebe0;--mute:#b9a695;--acc:#ff922b;--acc2:#3a2a1d;--ok:#69db7c;--bad:#ff8787;--line:#47372b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.mr{font-family:"Noto Sans Devanagari","Mangal","Nirmala UI",sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:1.4rem;margin:4px 0}
+.sub{color:var(--mute);margin:0 0 12px}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+nav button{flex:1 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 12px;border-radius:999px;font:inherit;font-size:.9rem;cursor:pointer}
+nav button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:12px}
+.big{font-size:2rem;line-height:1.3}
+.tr{color:var(--acc);font-weight:600}
+.mute{color:var(--mute)}
+button.b{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:10px 14px;font:inherit;cursor:pointer;margin:4px 6px 0 0}
+button.b.alt{background:var(--acc2);color:var(--ink);border:1px solid var(--line)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.opts button{padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--acc2);color:var(--ink);font-size:1.2rem;cursor:pointer}
+.opts button.right{background:var(--ok);color:#fff}
+.opts button.wrong{background:var(--bad);color:#fff}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.hide{display:none}
+.chk{display:flex;flex-wrap:wrap;gap:8px}
+.chk button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 12px;border-radius:12px;font-size:1.1rem;cursor:pointer}
+.chk button.on{background:var(--ok);color:#fff;border-color:var(--ok)}
+.pill{display:inline-block;background:var(--acc2);border-radius:8px;padding:2px 8px;font-size:.85rem;color:var(--mute)}
+</style>
+</head>
+<body>
+<main>
+<h1>Join It Up! <span class="mr">जोडशब्द</span></h1>
+<p class="sub">Marathi conjunctions (<span class="mr">उभयान्वयी अव्यय</span>): say it, don’t just read it.</p>
+<nav id="nav"></nav>
+<div id="app"></div>
+</main>
+<script>
+var C=[
+{m:"आणि",t:"aani",e:"and",s:"मला चहा आणि कॉफी आवडते.",st:"mala chaha aani coffee aavadte.",se:"I like tea and coffee."},
+{m:"पण",t:"pan",e:"but",s:"मला जायचं आहे, पण मला वेळ नाही.",st:"mala jaayacha aahe, pan mala vel naahi.",se:"I want to go, but I don’t have time."},
+{m:"किंवा",t:"kinva",e:"or",s:"तू चहा घेशील किंवा कॉफी?",st:"tu chaha gheshil kinva coffee?",se:"Will you have tea or coffee?"},
+{m:"कारण",t:"kaaran",e:"because",s:"मी घरी आहे कारण पाऊस पडतोय.",st:"mi ghari aahe kaaran paaus padtoy.",se:"I’m at home because it’s raining."},
+{m:"म्हणून",t:"mhanun",e:"so / therefore",s:"पाऊस पडतोय म्हणून मी घरी आहे.",st:"paaus padtoy mhanun mi ghari aahe.",se:"It’s raining, so I’m at home."},
+{m:"जर … तर",t:"jar … tar",e:"if … then",s:"जर तू आलास तर मी खूश होईन.",st:"jar tu aalas tar mi khush hoin.",se:"If you come, I’ll be happy."},
+{m:"जेव्हा … तेव्हा",t:"jevha … tevha",e:"when … then",s:"जेव्हा पाऊस पडतो तेव्हा आम्ही घरी राहतो.",st:"jevha paaus padto tevha aamhi ghari rahato.",se:"When it rains, we stay home."},
+{m:"की",t:"ki",e:"that",s:"मला वाटतं की तो येईल.",st:"mala vaatata ki to yeil.",se:"I think that he will come."}
+];
+var Q=[
+["मला चहा ___ कॉफी आवडते.","I like tea ___ coffee.","आणि",["आणि","पण","कारण","जर"]],
+["मला जायचं आहे, ___ मला वेळ नाही.","I want to go, ___ I have no time.","पण",["किंवा","पण","आणि","की"]],
+["तू चहा घेशील ___ कॉफी?","Will you have tea ___ coffee?","किंवा",["म्हणून","पण","किंवा","जेव्हा"]],
+["मी घरी आहे ___ पाऊस पडतोय.","I’m at home ___ it’s raining.","कारण",["कारण","म्हणून","आणि","की"]],
+["पाऊस पडतोय ___ मी घरी आहे.","It’s raining, ___ I’m at home.","म्हणून",["कारण","म्हणून","किंवा","जर"]],
+["___ तू आलास तर मी खूश होईन.","___ you come, I’ll be happy.","जर",["जर","जेव्हा","पण","कारण"]],
+["___ पाऊस पडतो तेव्हा आम्ही घरी राहतो.","___ it rains, we stay home.","जेव्हा",["जर","की","जेव्हा","आणि"]],
+["मला वाटतं ___ तो येईल.","I think ___ he will come.","की",["की","कारण","किंवा","पण"]]
+];
+var S=[
+["I have a pen and a book.","आणि","माझ्याकडे पेन आणि पुस्तक आहे.","maajhyakade pen aani pustak aahe."],
+["I want to come, but I have homework.","पण","मला यायचं आहे, पण मला अभ्यास आहे.","mala yaayacha aahe, pan mala abhyaas aahe."],
+["Will you eat rice or chapati?","किंवा","तू भात खाशील किंवा चपाती?","tu bhaat khaashil kinva chapati?"],
+["I’m happy because today is Sunday.","कारण","मी आनंदी आहे कारण आज रविवार आहे.","mi aanandi aahe kaaran aaj ravivaar aahe."],
+["It’s late, so let’s go.","म्हणून","उशीर झाला आहे म्हणून चला जाऊया.","ushir zaala aahe mhanun chala jaaoya."],
+["If it rains, we will stay home.","जर … तर","जर पाऊस पडला तर आम्ही घरी राहू.","jar paaus padla tar aamhi ghari raahu."],
+["When the teacher comes, we sit down.","जेव्हा … तेव्हा","जेव्हा शिक्षक येतात तेव्हा आम्ही बसतो.","jevha shikshak yetaat tevha aamhi basto."],
+["I think that he will come.","की","मला वाटतं की तो येईल.","mala vaatata ki to yeil."]
+];
+var M=["Tell me about your weekend.","Describe your favourite food and why you like it.","What do you do when it rains?","Plan a day out with a friend."];
+var tabs=["1 Learn","2 Fill the gap","3 Say it","4 Free talk"],cur=0,app=document.getElementById("app");
+var nav=document.getElementById("nav");
+function esc(x){return x}
+function say(txt){try{var u=new SpeechSynthesisUtterance(txt),v=speechSynthesis.getVoices(),f=v.filter(function(a){return /^mr/i.test(a.lang)})[0]||v.filter(function(a){return /^hi/i.test(a.lang)})[0];u.lang=f?f.lang:"mr-IN";if(f)u.voice=f;u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function mkNav(){nav.innerHTML="";tabs.forEach(function(t,i){var b=document.createElement("button");b.textContent=t;b.className=i==cur?"on":"";b.onclick=function(){cur=i;mkNav();[learn,quiz,speak,free][i]()};nav.appendChild(b)})}
+function h(s){app.innerHTML=s}
+window.say=say;
+/* 1 learn */
+var li=0,flip=false;
+function learn(){var c=C[li];
+h('<div class="card"><div class="mute">Card '+(li+1)+' of '+C.length+'</div><div class="bar"><i style="width:'+((li+1)/C.length*100)+'%"></i></div>'
++'<div class="big mr">'+c.m+'</div><div class="tr">'+c.t+'</div>'
++(flip?'<p><b>'+c.e+'</b></p><div class="mr" style="font-size:1.2rem">'+c.s+'</div><div class="tr">'+c.st+'</div><div class="mute">'+c.se+'</div>':'<p class="mute">What does it mean? Say your guess aloud, then flip.</p>')
++'<div><button class="b" onclick="say(C[li].m.replace(/…/g,\' \'))">🔊 Word</button>'+(flip?'<button class="b alt" onclick="say(C[li].s)">🔊 Sentence</button>':'')
++'<button class="b alt" onclick="flip=!flip;learn()">Flip</button></div>'
++'<p class="mute" style="margin-bottom:0">Your turn: repeat the sentence 3 times, then change one word to make it about you.</p></div>'
++'<button class="b alt" onclick="li=(li+C.length-1)%C.length;flip=false;learn()">← Back</button><button class="b" onclick="li=(li+1)%C.length;flip=false;learn()">Next →</button>')}
+window.learn=learn;
+/* 2 quiz */
+var qi=0,sc=0,done=false;
+function quiz(){
+if(qi>=Q.length){h('<div class="card"><div class="big">'+sc+' / '+Q.length+'</div><p>'+(sc>=7?'Fantastic! Now say every sentence aloud.':sc>=4?'Nice work. Try the cards once more, then play again.':'Good start. Revisit step 1 and try again.')+'</p><button class="b" onclick="qi=0;sc=0;quiz()">Play again</button></div>');return}
+var q=Q[qi];done=false;
+h('<div class="card"><div class="mute">Question '+(qi+1)+' of '+Q.length+' · score '+sc+'</div><div class="bar"><i style="width:'+(qi/Q.length*100)+'%"></i></div>'
++'<div class="big mr" style="font-size:1.5rem">'+q[0]+'</div><div class="mute">'+q[1]+'</div><div class="opts mr" id="o"></div><div id="fb" class="mute" style="margin-top:10px"></div></div>');
+var o=document.getElementById("o");
+q[3].forEach(function(x){var b=document.createElement("button");b.textContent=x;b.onclick=function(){if(done)return;done=true;
+var ok=x==q[2];if(ok)sc++;b.className=ok?"right":"wrong";
+Array.prototype.forEach.call(o.children,function(k){if(k.textContent==q[2])k.className="right"});
+var full=q[0].replace("___",q[2]);
+document.getElementById("fb").innerHTML=(ok?"✅ Yes! ":"Not quite. ")+'Say it aloud: <b class="mr">'+full+'</b><br><button class="b alt" onclick="say(\''+full.replace(/'/g,"")+'\')">🔊 Listen</button><button class="b" onclick="qi++;quiz()">Next →</button>'};o.appendChild(b)})}
+/* 3 speak */
+var si=0,sv=false,tally=0;
+function speak(){
+if(si>=S.length){h('<div class="card"><div class="big">'+tally+' / '+S.length+'</div><p>sentences said confidently. Repeat the tricky ones once more!</p><button class="b" onclick="si=0;tally=0;sv=false;speak()">Go again</button></div>');return}
+var s=S[si];
+h('<div class="card"><div class="mute">Challenge '+(si+1)+' of '+S.length+'</div><div class="bar"><i style="width:'+(si/S.length*100)+'%"></i></div>'
++'<p class="mute" style="margin-bottom:2px">Say this in Marathi, using:</p><div class="big mr" style="font-size:1.6rem">'+s[1]+'</div><p style="font-size:1.2rem">“'+s[0]+'”</p>'
++(sv?'<div class="mr" style="font-size:1.3rem">'+s[2]+'</div><div class="tr">'+s[3]+'</div><button class="b alt" onclick="say(S[si][2])">🔊 Listen</button><p>How did it go?</p><button class="b" onclick="tally++;si++;sv=false;speak()">I said it!</button><button class="b alt" onclick="si++;sv=false;speak()">Need more practice</button>'
+:'<button class="b" onclick="sv=true;speak()">Reveal answer</button><p class="mute">Say your answer out loud first. Then check.</p>')+'</div>')}
+/* 4 free */
+var used={},mi=0;
+function free(){
+var pr=M[mi];
+h('<div class="card"><div class="mute">Free-talk mission</div><p style="font-size:1.2rem"><b>'+pr+'</b></p><p class="mute">Speak in Marathi for 1 minute. Tap each joining word as you use it. Can you use all 8?</p>'
++'<div class="chk mr" id="ck"></div><p id="pg" class="mute"></p>'
++'<button class="b alt" onclick="mi=(mi+1)%M.length;used={};free()">New topic</button><button class="b alt" onclick="used={};free()">Reset</button></div>');
+var ck=document.getElementById("ck");
+C.forEach(function(c){var b=document.createElement("button");b.textContent=c.m;b.className=used[c.m]?"on":"";b.onclick=function(){used[c.m]=!used[c.m];b.className=used[c.m]?"on":"";pg()};ck.appendChild(b)});pg();
+function pg(){var n=Object.keys(used).filter(function(k){return used[k]}).length;document.getElementById("pg").textContent=n+" of 8 used"+(n==8?" 🎉 Superstar!":n>=5?" · nearly there!":"")}}
+mkNav();learn();
+</script>
+</body>
+</html>
